@@ -277,6 +277,9 @@ function buildGL() {
 }
 let glOK = !!gl;
 if (glOK) { try { buildGL(); } catch (e) { glOK = false; console.error(e); } }
+// if the graphics card drops the canvas (sleep, tab in background for long), rebuild the rose
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); glOK = false; });
+cv.addEventListener('webglcontextrestored', () => { try { U = {}; buildGL(); glOK = true; } catch (e) { console.error(e); } });
 
 // ---------- music box (an original little waltz) ----------
 let ac = null, bus = null, muted = false, musicOn = false, nextT = 0, step = 0;
